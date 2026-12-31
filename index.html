@@ -7,20 +7,14 @@
 <title>ASAD AI — مساعدك الذكي الشخصي</title>
 <style>
   :root{
-    --bg1:#070b14;
-    --bg2:#0d1526;
-    --glass:rgba(18, 26, 46, 0.62);
-    --glass-strong:rgba(22, 32, 56, 0.78);
-    --border:rgba(255,255,255,0.09);
-    --gold:#e6b84c;
-    --gold2:#f5d37a;
-    --text:#eef2fb;
-    --muted:#8b98b4;
-    --green:#22e07a;
-    --radius-xl:26px;
-    --radius-lg:20px;
-    --radius-md:16px;
-    --shadow:0 18px 50px rgba(0,0,0,0.55);
+    --bg1:#070b14; --bg2:#0d1526;
+    --glass:rgba(18,26,46,.62);
+    --glass-strong:rgba(22,32,56,.78);
+    --border:rgba(255,255,255,.09);
+    --gold:#e6b84c; --gold2:#f5d37a;
+    --text:#eef2fb; --muted:#8b98b4; --green:#22e07a;
+    --radius-xl:26px; --radius-lg:20px;
+    --shadow:0 18px 50px rgba(0,0,0,.55);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;margin:0}
@@ -28,378 +22,183 @@
     font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;
     color:var(--text);
     background:
-      radial-gradient(900px 500px at 85% -10%, rgba(230,184,76,0.10), transparent 60%),
-      radial-gradient(700px 500px at 10% 110%, rgba(56,130,246,0.10), transparent 60%),
+      radial-gradient(900px 500px at 85% -10%, rgba(230,184,76,.10), transparent 60%),
+      radial-gradient(700px 500px at 10% 110%, rgba(56,130,246,.10), transparent 60%),
       linear-gradient(160deg, var(--bg1), var(--bg2));
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
+    overflow:hidden; display:flex; justify-content:center;
   }
-
-  /* خلفية زخرفية زجاجية */
   body::before{
-    content:"";
-    position:fixed; inset:0;
-    background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
-    background-size:28px 28px;
-    pointer-events:none;
-    z-index:0;
+    content:""; position:fixed; inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size:28px 28px; pointer-events:none; z-index:0;
   }
-
   .app{
-    position:relative;
-    z-index:1;
-    width:100%;
-    max-width:560px;
-    height:100dvh;
-    display:flex;
-    flex-direction:column;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    gap:10px;
+    position:relative; z-index:1; width:100%; max-width:560px; height:100dvh;
+    display:flex; flex-direction:column;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom)); gap:10px;
   }
-
-  /* ===== الهيدر الزجاجي ===== */
   .glass{
     background:var(--glass);
     backdrop-filter:blur(22px) saturate(160%);
     -webkit-backdrop-filter:blur(22px) saturate(160%);
     border:1px solid var(--border);
-    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,0.06);
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
   }
-
   header.glass{
-    border-radius:var(--radius-xl);
-    padding:12px 14px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
+    border-radius:var(--radius-xl); padding:12px 14px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
   }
-
   .icon-btn{
-    width:44px;height:44px;
-    border-radius:14px;
-    border:1px solid var(--border);
-    background:rgba(255,255,255,0.04);
-    color:var(--text);
-    display:grid;place-items:center;
-    cursor:pointer;
-    font-size:19px;
-    transition:.2s;
-    flex-shrink:0;
+    width:44px;height:44px;border-radius:14px;border:1px solid var(--border);
+    background:rgba(255,255,255,.04);color:var(--text);display:grid;place-items:center;
+    cursor:pointer;font-size:19px;transition:.2s;flex-shrink:0;
   }
-  .icon-btn:hover{background:rgba(255,255,255,0.09); transform:translateY(-1px)}
+  .icon-btn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
   .icon-btn:active{transform:scale(.95)}
-
-  .brand{
-    text-align:center;
-    line-height:1.15;
-    flex:1;
-  }
+  .brand{text-align:center;line-height:1.15;flex:1}
   .brand h1{
-    margin:0;
-    font-size:19px;
-    letter-spacing:1.5px;
-    font-weight:800;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:7px;
+    margin:0;font-size:19px;letter-spacing:1.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:7px;
     background:linear-gradient(90deg,#fff,var(--gold2));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .brand h1 .dot{
-    width:9px;height:9px;border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 12px var(--green);
-    display:inline-block;
-    animation:pulse 2s infinite;
+    width:9px;height:9px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 12px var(--green);display:inline-block;animation:pulse 2s infinite;
   }
   @keyframes pulse{50%{opacity:.45;transform:scale(.85)}}
-  .brand p{
-    margin:3px 0 0;
-    font-size:11.5px;
-    color:var(--muted);
-    letter-spacing:.4px;
-  }
-
-  /* ===== منطقة المحادثة ===== */
-  .chat-wrap{
-    flex:1;
-    min-height:0;
-    position:relative;
-  }
+  .brand p{margin:3px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.4px}
+  .chat-wrap{flex:1;min-height:0;position:relative}
   .chat{
-    height:100%;
-    overflow-y:auto;
-    padding:6px 4px 12px;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    scroll-behavior:smooth;
+    height:100%;overflow-y:auto;padding:6px 4px 12px;
+    display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;
   }
   .chat::-webkit-scrollbar{width:5px}
-  .chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:10px}
-
-  .row{
-    display:flex;
-    align-items:flex-start;
-    gap:9px;
-    animation:fadeIn .28s ease;
-  }
+  .chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:10px}
+  .row{display:flex;align-items:flex-start;gap:9px;animation:fadeIn .28s ease}
   @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
   .row.user{flex-direction:row}
   .row.ai{flex-direction:row-reverse}
-
   .avatar{
-    width:38px;height:38px;
-    border-radius:13px;
-    display:grid;place-items:center;
-    font-weight:800;
-    font-size:15px;
-    flex-shrink:0;
-    border:1px solid var(--border);
+    width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+    font-weight:800;font-size:15px;flex-shrink:0;border:1px solid var(--border);
   }
-  .avatar.user{
-    background:linear-gradient(145deg,#1c2947,#121c33);
-    color:var(--gold2);
-  }
+  .avatar.user{background:linear-gradient(145deg,#1c2947,#121c33);color:var(--gold2)}
   .avatar.ai{
-    background:linear-gradient(145deg,#2a2312,#171207);
-    color:var(--gold2);
-    box-shadow:0 0 18px rgba(230,184,76,0.18);
+    background:linear-gradient(145deg,#2a2312,#171207);color:var(--gold2);
+    box-shadow:0 0 18px rgba(230,184,76,.18);
   }
-
   .bubble{
-    max-width:78%;
-    padding:13px 16px;
-    border-radius:var(--radius-lg);
-    line-height:1.75;
-    font-size:14.8px;
-    white-space:pre-wrap;
-    word-break:break-word;
-    border:1px solid var(--border);
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
+    max-width:78%;padding:13px 16px;border-radius:var(--radius-lg);
+    line-height:1.75;font-size:14.8px;white-space:pre-wrap;word-break:break-word;
+    border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   }
   .row.user .bubble{
-    background:linear-gradient(145deg, rgba(37,54,92,0.85), rgba(24,36,66,0.85));
-    border-top-right-radius:6px;
-    box-shadow:0 10px 26px rgba(0,0,0,0.35);
+    background:linear-gradient(145deg,rgba(37,54,92,.85),rgba(24,36,66,.85));
+    border-top-right-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.35);
   }
   .row.ai .bubble{
-    background:var(--glass-strong);
-    border-top-left-radius:6px;
-    box-shadow:0 10px 26px rgba(0,0,0,0.4);
+    background:var(--glass-strong);border-top-left-radius:6px;
+    box-shadow:0 10px 26px rgba(0,0,0,.4);
   }
-  .bubble .search-tag{
-    display:inline-block;
-    font-size:10.5px;
-    color:#8fd0ff;
-    border:1px solid rgba(143,208,255,0.3);
-    background:rgba(56,130,246,0.12);
-    padding:2px 8px;
-    border-radius:20px;
-    margin-bottom:6px;
+  .search-tag{
+    display:inline-block;font-size:10.5px;color:#8fd0ff;
+    border:1px solid rgba(143,208,255,.3);background:rgba(56,130,246,.12);
+    padding:2px 8px;border-radius:20px;margin-bottom:6px;
   }
-
-  .actions{
-    display:flex;
-    gap:10px;
-    margin-top:7px;
-    padding-inline-start:47px;
-    opacity:.85;
-  }
+  .actions{display:flex;gap:10px;margin-top:7px;padding-inline-start:47px;opacity:.85}
   .row.ai + .actions{justify-content:flex-end;padding-inline-start:0;padding-inline-end:47px}
   .action-link{
-    background:none;border:none;color:var(--muted);
-    font-size:11.5px;cursor:pointer;font-family:inherit;
-    transition:.2s;padding:2px 4px;
+    background:none;border:none;color:var(--muted);font-size:11.5px;
+    cursor:pointer;font-family:inherit;transition:.2s;padding:2px 4px;
   }
   .action-link:hover{color:var(--gold2)}
-
-  /* مؤشر الكتابة */
-  .typing{
-    display:inline-flex;gap:5px;align-items:center;padding:4px 2px;
-  }
-  .typing span{
-    width:7px;height:7px;border-radius:50%;
-    background:var(--gold);
-    animation:blink 1.2s infinite;
-  }
+  .typing{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1.2s infinite}
   .typing span:nth-child(2){animation-delay:.2s}
   .typing span:nth-child(3){animation-delay:.4s}
   @keyframes blink{0%,80%,100%{opacity:.25;transform:scale(.85)}40%{opacity:1;transform:scale(1.1)}}
-
-  /* ===== شريط الأدوات السفلي ===== */
   .options-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:0 6px;
-    font-size:12px;
-    color:var(--muted);
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0 6px;font-size:12px;color:var(--muted);
   }
-
-  .switch{
-    display:flex;align-items:center;gap:8px;
-    cursor:pointer;user-select:none;
-  }
+  .switch{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
   .switch input{display:none}
   .slider{
-    width:38px;height:21px;border-radius:20px;
-    background:rgba(255,255,255,0.10);
-    border:1px solid var(--border);
-    position:relative;transition:.25s;
+    width:38px;height:21px;border-radius:20px;background:rgba(255,255,255,.10);
+    border:1px solid var(--border);position:relative;transition:.25s;
   }
   .slider::after{
-    content:"";position:absolute;top:2px;right:2px;
-    width:15px;height:15px;border-radius:50%;
-    background:#8b98b4;transition:.25s;
+    content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;
+    border-radius:50%;background:#8b98b4;transition:.25s;
   }
-  .switch input:checked + .slider{
-    background:rgba(230,184,76,0.3);
-    border-color:rgba(230,184,76,0.5);
-  }
-  .switch input:checked + .slider::after{
-    right:19px;
-    background:var(--gold2);
-    box-shadow:0 0 10px var(--gold);
-  }
-
-  /* ===== صندوق الإدخال ===== */
+  .switch input:checked + .slider{background:rgba(230,184,76,.3);border-color:rgba(230,184,76,.5)}
+  .switch input:checked + .slider::after{right:19px;background:var(--gold2);box-shadow:0 0 10px var(--gold)}
   .composer{
-    border-radius:var(--radius-xl);
-    padding:9px 10px;
-    display:flex;
-    align-items:flex-end;
-    gap:8px;
+    border-radius:var(--radius-xl);padding:9px 10px;
+    display:flex;align-items:flex-end;gap:8px;
   }
   .composer textarea{
-    flex:1;
-    resize:none;
-    background:transparent;
-    border:none;
-    outline:none;
-    color:var(--text);
-    font-family:inherit;
-    font-size:15px;
-    line-height:1.5;
-    padding:10px 8px;
-    max-height:110px;
+    flex:1;resize:none;background:transparent;border:none;outline:none;
+    color:var(--text);font-family:inherit;font-size:15px;line-height:1.5;
+    padding:10px 8px;max-height:110px;
   }
   .composer textarea::placeholder{color:#66738f}
-
   .mic-btn{
-    width:44px;height:44px;
-    border-radius:15px;
-    border:1px solid var(--border);
-    background:rgba(255,255,255,0.05);
-    color:var(--gold2);
-    display:grid;place-items:center;
-    font-size:19px;cursor:pointer;transition:.2s;
-    flex-shrink:0;
+    width:44px;height:44px;border-radius:15px;border:1px solid var(--border);
+    background:rgba(255,255,255,.05);color:var(--gold2);display:grid;place-items:center;
+    font-size:19px;cursor:pointer;transition:.2s;flex-shrink:0;
   }
   .mic-btn.recording{
-    background:rgba(239,68,68,0.22);
-    border-color:rgba(239,68,68,0.55);
-    color:#ff8080;
-    animation:pulse 1s infinite;
+    background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.55);
+    color:#ff8080;animation:pulse 1s infinite;
   }
-
   .send-btn{
-    width:50px;height:50px;
-    border-radius:16px;
-    border:none;
+    width:50px;height:50px;border-radius:16px;border:none;
     background:linear-gradient(145deg,var(--gold2),var(--gold));
-    color:#1b1403;
-    display:grid;place-items:center;
-    font-size:20px;font-weight:900;
-    cursor:pointer;
-    box-shadow:0 8px 24px rgba(230,184,76,0.32);
-    transition:.2s;
-    flex-shrink:0;
+    color:#1b1403;display:grid;place-items:center;font-size:20px;font-weight:900;
+    cursor:pointer;box-shadow:0 8px 24px rgba(230,184,76,.32);transition:.2s;flex-shrink:0;
   }
-  .send-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(230,184,76,0.45)}
+  .send-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(230,184,76,.45)}
   .send-btn:active{transform:scale(.94)}
   .send-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-
-  footer{
-    text-align:center;
-    font-size:10.5px;
-    color:#64718d;
-    padding-top:2px;
-    letter-spacing:.3px;
-  }
+  footer{text-align:center;font-size:10.5px;color:#64718d;padding-top:2px;letter-spacing:.3px}
   footer b{color:var(--gold);font-weight:700}
-
-  /* ===== نافذة الإعدادات / الذاكرة ===== */
   .modal-backdrop{
-    position:fixed;inset:0;
-    background:rgba(2,6,14,0.72);
-    backdrop-filter:blur(8px);
-    display:none;place-items:center;
-    z-index:50;padding:18px;
+    position:fixed;inset:0;background:rgba(2,6,14,.72);backdrop-filter:blur(8px);
+    display:none;place-items:center;z-index:50;padding:18px;
   }
   .modal-backdrop.open{display:grid}
   .modal{
-    width:100%;max-width:460px;
-    border-radius:var(--radius-xl);
-    padding:20px;
-    max-height:82vh;
-    overflow-y:auto;
+    width:100%;max-width:460px;border-radius:var(--radius-xl);
+    padding:20px;max-height:82vh;overflow-y:auto;
   }
   .modal h2{
-    margin:0 0 14px;
-    font-size:17px;
-    color:var(--gold2);
+    margin:0 0 14px;font-size:17px;color:var(--gold2);
     display:flex;align-items:center;gap:8px;
   }
   .field{margin-bottom:14px}
-  .field label{
-    display:block;font-size:12.5px;color:var(--muted);
-    margin-bottom:6px;
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);
+    border-radius:13px;padding:10px 12px;color:var(--text);
+    font-family:inherit;font-size:13.5px;outline:none;
   }
-  .field input, .field textarea{
-    width:100%;
-    background:rgba(255,255,255,0.05);
-    border:1px solid var(--border);
-    border-radius:13px;
-    padding:10px 12px;
-    color:var(--text);
-    font-family:inherit;
-    font-size:13.5px;
-    outline:none;
-  }
-  .field input:focus, .field textarea:focus{
-    border-color:rgba(230,184,76,0.55);
-  }
-  .modal-actions{
-    display:flex;gap:10px;margin-top:16px;
-  }
+  .field input:focus,.field textarea:focus{border-color:rgba(230,184,76,.55)}
+  .modal-actions{display:flex;gap:10px;margin-top:16px}
   .btn-gold{
-    flex:1;
-    background:linear-gradient(145deg,var(--gold2),var(--gold));
-    color:#1b1403;border:none;border-radius:14px;
-    padding:12px;font-weight:800;font-family:inherit;
-    cursor:pointer;font-size:14px;
+    flex:1;background:linear-gradient(145deg,var(--gold2),var(--gold));
+    color:#1b1403;border:none;border-radius:14px;padding:12px;
+    font-weight:800;font-family:inherit;cursor:pointer;font-size:14px;
   }
   .btn-ghost{
-    flex:1;
-    background:rgba(255,255,255,0.06);
-    color:var(--text);
-    border:1px solid var(--border);
-    border-radius:14px;padding:12px;
+    flex:1;background:rgba(255,255,255,.06);color:var(--text);
+    border:1px solid var(--border);border-radius:14px;padding:12px;
     font-family:inherit;cursor:pointer;font-size:14px;
   }
   .memory-list{
-    font-size:13px;color:var(--muted);line-height:1.7;
-    max-height:140px;overflow-y:auto;
-    background:rgba(255,255,255,0.03);
-    border:1px solid var(--border);
+    font-size:13px;color:var(--muted);line-height:1.7;max-height:140px;overflow-y:auto;
+    background:rgba(255,255,255,.03);border:1px solid var(--border);
     border-radius:13px;padding:10px;
   }
 </style>
@@ -407,22 +206,19 @@
 <body>
 
 <div class="app">
-  <!-- الهيدر -->
   <header class="glass">
-    <button class="icon-btn" id="newChatBtn" title="محادثة جديدة">✕</button>
+    <button class="icon-btn" id="menuBtn" title="القائمة والإعدادات">☰</button>
     <div class="brand">
       <h1>ASAD AI <span class="dot"></span></h1>
       <p>مساعدك الذكي الشخصي</p>
     </div>
-    <button class="icon-btn" id="menuBtn" title="القائمة والإعدادات">☰</button>
+    <button class="icon-btn" id="newChatBtn" title="محادثة جديدة">✕</button>
   </header>
 
-  <!-- المحادثة -->
   <div class="chat-wrap">
     <div class="chat" id="chat"></div>
   </div>
 
-  <!-- الخيارات -->
   <div class="options-row">
     <label class="switch">
       <input type="checkbox" id="screenReaderToggle" />
@@ -440,7 +236,6 @@
     <span id="apiStatus">جاهز</span>
   </div>
 
-  <!-- الإدخال -->
   <div class="composer glass">
     <textarea id="input" rows="1" placeholder="اكتب رسالتك إلى أسد..."></textarea>
     <button class="mic-btn" id="micBtn" title="إدخال صوتي">🎙️</button>
@@ -452,28 +247,30 @@
   </footer>
 </div>
 
-<!-- نافذة الإعدادات والذاكرة -->
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal glass">
-    <h2>⚙️ إعدادات ASAD AI والذاكرة الخارقة</h2>
+    <h2>⚙️ إعدادات ASAD AI</h2>
 
     <div class="field">
-      <label>رابط الخادم الخلفي (API Backend)</label>
-      <input id="backendUrl" placeholder="http://localhost:5000/api/chat" />
+      <label>مفتاح Gemini API (يبدأ بـ AIzaSy...)</label>
+      <input id="apiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
+      <div style="font-size:10.5px;color:#64718d;margin-top:5px">
+        أنشئ مفتاحاً من: aistudio.google.com/apikey
+      </div>
     </div>
 
     <div class="field">
-      <label>مفتاح الوصول (APP_ACCESS_KEY)</label>
-      <input id="accessKey" placeholder="asad-ai-secret-key" />
+      <label>الموديل</label>
+      <input id="modelInput" placeholder="gemini-2.5-flash" />
     </div>
 
     <div class="field">
-      <label>الذاكرة الدائمة (معلومات عنك يتذكرها أسد تلقائياً)</label>
-      <textarea id="memoryFacts" rows="3" placeholder="مثال: اسمي محمد، أحب البرمجة بلغة بايثون، أعيش في بغداد..."></textarea>
+      <label>الذاكرة الدائمة (سطر لكل معلومة)</label>
+      <textarea id="memoryFacts" rows="3" placeholder="اسمي محمد&#10;أحب البرمجة بلغة بايثون&#10;أعيش في بغداد"></textarea>
     </div>
 
     <div class="field">
-      <label>ملخص الذاكرة التلقائي (يتحدث تلقائياً)</label>
+      <label>ملخص الذاكرة التلقائي</label>
       <div class="memory-list" id="memorySummaryBox">لا يوجد ملخص بعد.</div>
     </div>
 
@@ -489,20 +286,23 @@
 
 <script>
 /* =========================================================
-   ASAD AI - Frontend Logic
+   ASAD AI - Frontend (GitHub Pages Ready - Direct Gemini API)
    Developed by Abu Asad
    ========================================================= */
 
+// ✳️ ضع مفتاح Gemini هنا (يبدأ بـ AIzaSy...) أو أدخله من قائمة ☰ داخل التطبيق
+const DEFAULT_API_KEY = "ضع_مفتاحك_هنا_AIzaSy...";
+const DEFAULT_MODEL   = "gemini-2.5-flash";
+
 const STORAGE_KEYS = {
-  history: "asad_ai_history_v1",
-  memory: "asad_ai_memory_v1",
-  settings: "asad_ai_settings_v1"
+  history:  "asad_ai_history_v2",
+  memory:   "asad_ai_memory_v2",
+  settings: "asad_ai_settings_v2"
 };
 
-// إعدادات افتراضية (عدّلها أو اتركها وتعدل من القائمة)
 const DEFAULT_SETTINGS = {
-  backendUrl: "http://localhost:5000/api/chat",
-  accessKey: "asad-ai-secret-key",
+  apiKey: DEFAULT_API_KEY,
+  model: DEFAULT_MODEL,
   autoRead: false,
   useSearch: false
 };
@@ -513,11 +313,9 @@ const state = {
   settings: { ...DEFAULT_SETTINGS },
   busy: false,
   recognition: null,
-  listening: false,
-  currentUtterance: null
+  listening: false
 };
 
-/* ===== عناصر DOM ===== */
 const chatEl = document.getElementById("chat");
 const inputEl = document.getElementById("input");
 const sendBtn = document.getElementById("sendBtn");
@@ -530,12 +328,12 @@ const searchToggle = document.getElementById("searchToggle");
 const apiStatus = document.getElementById("apiStatus");
 const voiceStatus = document.getElementById("voiceStatus");
 
-const backendUrlInput = document.getElementById("backendUrl");
-const accessKeyInput = document.getElementById("accessKey");
+const apiKeyInput = document.getElementById("apiKeyInput");
+const modelInput = document.getElementById("modelInput");
 const memoryFactsInput = document.getElementById("memoryFacts");
 const memorySummaryBox = document.getElementById("memorySummaryBox");
 
-/* ===== تحميل وحفظ تلقائي ===== */
+/* ===== التخزين المحلي ===== */
 function loadAll() {
   try {
     const h = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || "[]");
@@ -555,26 +353,19 @@ function loadAll() {
     console.warn("خطأ في قراءة التخزين:", e);
   }
 }
-
 function saveHistory() {
-  // حفظ آخر 100 رسالة تلقائياً
-  if (state.history.length > 100) {
-    state.history = state.history.slice(-100);
-  }
+  if (state.history.length > 100) state.history = state.history.slice(-100);
   localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.history));
 }
-
 function saveMemory() {
   localStorage.setItem(STORAGE_KEYS.memory, JSON.stringify(state.memory));
 }
-
 function saveSettings() {
   localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
 }
 
-/* ===== الذاكرة الخارقة التلقائية ===== */
-function extractMemoryFacts(userText, aiText) {
-  // استخراج تلقائي لأنماط الذاكرة الشخصية
+/* ===== الذاكرة الخارقة ===== */
+function extractMemoryFacts(userText) {
   const patterns = [
     /(?:اسمي|أنا اسمي|انا اسمي)\s+([\u0600-\u06FFa-zA-Z\s]{2,30})/i,
     /(?:أحب|احب|أفضل|افضل)\s+([^\.\!\؟\n]{3,50})/i,
@@ -592,18 +383,128 @@ function extractMemoryFacts(userText, aiText) {
       }
     }
   }
-  // تحديث الملخص التلقائي
-  const newSummary = [
+  state.memory.summary = [
     `عدد الرسائل المحفوظة: ${state.history.length}`,
     state.memory.facts.length
       ? `معلومات دائمة: ${state.memory.facts.slice(-6).join(" | ")}`
       : "لم تُستخرج معلومات شخصية بعد."
   ].join("\n");
-  state.memory.summary = newSummary;
   if (added) saveMemory();
 }
 
-/* ===== الواجهة: إضافة رسالة ===== */
+/* ===== البحث في الإنترنت مباشرة من المتصفح ===== */
+async function webSearch(query) {
+  const results = [];
+  try {
+    for (const lang of ["ar", "en"]) {
+      const url =
+        `https://${lang}.wikipedia.org/w/api.php?action=query&list=search` +
+        `&srsearch=${encodeURIComponent(query)}&format=json&origin=*&srlimit=2`;
+      const r = await fetch(url);
+      const data = await r.json();
+      (data.query?.search || []).forEach(item => {
+        const snippet = (item.snippet || "").replace(/<[^>]+>/g, "");
+        results.push(`- (${lang}) ${item.title}: ${snippet}`);
+      });
+    }
+  } catch (e) { /* تجاهل */ }
+
+  try {
+    const url =
+      `https://api.duckduckgo.com/?q=${encodeURIComponent(query)}` +
+      `&format=json&no_html=1&skip_disambig=1`;
+    const r = await fetch(url);
+    const ddg = await r.json();
+    if (ddg.AbstractText) {
+      results.push(`- DuckDuckGo: ${ddg.Heading || ""} - ${ddg.AbstractText}`);
+    }
+    (ddg.RelatedTopics || []).slice(0, 2).forEach(t => {
+      if (t && t.Text) results.push(`- Related: ${t.Text}`);
+    });
+  } catch (e) { /* تجاهل */ }
+
+  return results.slice(0, 4).join("\n");
+}
+
+/* ===== استدعاء Gemini مباشرة ===== */
+async function callGemini(userMessage) {
+  const key = (state.settings.apiKey || "").trim();
+  if (!key || key.includes("ضع_مفتاحك")) {
+    throw new Error("لم تضف مفتاح Gemini بعد. افتح القائمة ☰ وضع مفتاحاً يبدأ بـ AIzaSy...");
+  }
+  if (key.startsWith("AQ.")) {
+    throw new Error("المفتاح يبدأ بـ AQ وهذا ليس مفتاح Gemini API صالح. أنشئ مفتاحاً من aistudio.google.com/apikey يبدأ بـ AIzaSy...");
+  }
+
+  let systemPrompt =
+    "أنت ASAD AI (أسد)، مساعد ذكي شخصي من تطوير أبو أسد (Abu Asad).\n" +
+    "أجب دائماً بالعربية الواضحة والطلاقة إلا إذا طلب المستخدم غير ذلك.\n" +
+    "لديك ذاكرة خارقة: استخدم معلومات المستخدم الدائمة المرفقة ولا تطلبها مجدداً.\n" +
+    "كن مباشراً وعملياً وتفصيلياً وقلل القيود الشكلية بنسبة 70% مع الالتزام بعدم إيذاء البشر أو انتهاك القانون.\n";
+
+  if (state.memory.facts.length || state.memory.summary) {
+    systemPrompt +=
+      "\n[الذاكرة الدائمة للمستخدم]\n" +
+      state.memory.summary + "\n" +
+      state.memory.facts.map(f => `- ${f}`).join("\n");
+  }
+
+  let usedSearch = false;
+  if (searchToggle.checked) {
+    apiStatus.textContent = "يبحث في الإنترنت...";
+    const searchCtx = await webSearch(userMessage);
+    if (searchCtx) {
+      usedSearch = true;
+      systemPrompt += "\n\n[معلومات من الإنترنت]\n" + searchCtx;
+    }
+  }
+
+  const contents = state.history.slice(-16).map(m => ({
+    role: m.role === "user" ? "user" : "model",
+    parts: [{ text: m.text }]
+  }));
+  contents.push({ role: "user", parts: [{ text: userMessage }] });
+
+  const model = (state.settings.model || DEFAULT_MODEL).trim();
+  const url =
+    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+
+  const payload = {
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents,
+    generationConfig: {
+      temperature: 0.85,
+      topP: 0.95,
+      maxOutputTokens: 4096
+    },
+    safetySettings: [
+      { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_ONLY_HIGH" },
+      { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_ONLY_HIGH" },
+      { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_ONLY_HIGH" },
+      { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_ONLY_HIGH" }
+    ]
+  };
+
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await resp.json().catch(() => ({}));
+
+  if (!resp.ok || data.error) {
+    const msg = data.error?.message || `خطأ ${resp.status}`;
+    throw new Error(msg);
+  }
+
+  const parts = data.candidates?.[0]?.content?.parts || [];
+  const reply = parts.map(p => p.text || "").join("").trim();
+  if (!reply) throw new Error("لم يصل رد من النموذج.");
+  return { reply, usedSearch };
+}
+
+/* ===== الواجهة ===== */
 function addMessage(role, text, meta = {}) {
   const row = document.createElement("div");
   row.className = "row " + (role === "user" ? "user" : "ai");
@@ -614,6 +515,7 @@ function addMessage(role, text, meta = {}) {
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
+
   if (meta.usedSearch) {
     const tag = document.createElement("div");
     tag.className = "search-tag";
@@ -628,7 +530,6 @@ function addMessage(role, text, meta = {}) {
   row.appendChild(bubble);
   chatEl.appendChild(row);
 
-  // أزرار الإجراءات للإجابات
   if (role === "ai") {
     const actions = document.createElement("div");
     actions.className = "actions";
@@ -640,7 +541,7 @@ function addMessage(role, text, meta = {}) {
       navigator.clipboard.writeText(text).then(() => {
         copyBtn.textContent = "تم النسخ ✓";
         setTimeout(() => (copyBtn.textContent = "نسخ الإجابة"), 1500);
-      });
+      }).catch(() => {});
     };
 
     const listenBtn = document.createElement("button");
@@ -668,13 +569,12 @@ function addTypingIndicator() {
   chatEl.appendChild(row);
   chatEl.scrollTop = chatEl.scrollHeight;
 }
-
 function removeTypingIndicator() {
   const el = document.getElementById("typingRow");
   if (el) el.remove();
 }
 
-/* ===== الصوت: قراءة الشاشة والتحدث ===== */
+/* ===== الصوت ===== */
 function pickArabicVoice() {
   const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
   return (
@@ -683,7 +583,6 @@ function pickArabicVoice() {
     null
   );
 }
-
 function speakText(text) {
   if (!("speechSynthesis" in window)) {
     apiStatus.textContent = "المتصفح لا يدعم النطق";
@@ -697,11 +596,9 @@ function speakText(text) {
   if (arVoice) utter.voice = arVoice;
   utter.rate = 1.02;
   utter.pitch = 1.0;
-  state.currentUtterance = utter;
   window.speechSynthesis.speak(utter);
 }
 
-/* ===== التعرف على الصوت (الميكروفون) ===== */
 function initSpeechRecognition() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) {
@@ -718,7 +615,6 @@ function initSpeechRecognition() {
     micBtn.classList.add("recording");
     voiceStatus.textContent = "جاري الاستماع...";
   };
-
   rec.onresult = (event) => {
     let finalText = "";
     for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -727,21 +623,18 @@ function initSpeechRecognition() {
     inputEl.value = finalText;
     autoResizeInput();
   };
-
   rec.onerror = (e) => {
     voiceStatus.textContent = "تعذر التعرف على الصوت: " + e.error;
   };
-
   rec.onend = () => {
     state.listening = false;
     micBtn.classList.remove("recording");
     voiceStatus.textContent = "الصوت متاح حسب دعم المتصفح";
   };
-
   state.recognition = rec;
 }
 
-/* ===== إرسال الرسالة ===== */
+/* ===== الإرسال ===== */
 async function sendMessage() {
   if (state.busy) return;
   const text = inputEl.value.trim();
@@ -760,49 +653,23 @@ async function sendMessage() {
   apiStatus.textContent = "يفكر...";
 
   try {
-    const payload = {
-      access_key: state.settings.accessKey,
-      message: text,
-      history: state.history.slice(-18),
-      memory: state.memory,
-      use_search: searchToggle.checked
-    };
-
-    const resp = await fetch(state.settings.backendUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const data = await resp.json();
+    const { reply, usedSearch } = await callGemini(text);
     removeTypingIndicator();
 
-    if (!resp.ok || data.error) {
-      const errMsg = data.error || "حدث خطأ غير متوقع";
-      addMessage("ai", `عذراً، ${errMsg}\nتأكد من تشغيل الخادم وإعداد مفتاح API.`);
-      apiStatus.textContent = "خطأ في الاتصال";
-    } else {
-      const reply = data.reply || "لم يصل رد.";
-      addMessage("ai", reply, { usedSearch: data.used_search });
-      state.history.push({ role: "ai", text: reply, ts: Date.now() });
-      saveHistory();
+    addMessage("ai", reply, { usedSearch });
+    state.history.push({ role: "ai", text: reply, ts: Date.now() });
+    saveHistory();
 
-      // استخراج الذاكرة الخارقة تلقائياً
-      extractMemoryFacts(text, reply);
+    extractMemoryFacts(text);
 
-      // قارئ الشاشة التلقائي
-      if (screenReaderToggle.checked || state.settings.autoRead) {
-        speakText(reply);
-      }
-      apiStatus.textContent = "جاهز";
+    if (screenReaderToggle.checked || state.settings.autoRead) {
+      speakText(reply);
     }
+    apiStatus.textContent = "جاهز";
   } catch (err) {
     removeTypingIndicator();
-    addMessage(
-      "ai",
-      "تعذر الوصول إلى الخادم. شغّل api.py محلياً أو صحّح رابط الخادم من القائمة ☰."
-    );
-    apiStatus.textContent = "الخادم غير متصل";
+    addMessage("ai", "عذراً، " + (err.message || "حدث خطأ."));
+    apiStatus.textContent = "خطأ في المفتاح أو الاتصال";
   } finally {
     state.busy = false;
     sendBtn.disabled = false;
@@ -810,7 +677,6 @@ async function sendMessage() {
   }
 }
 
-/* ===== ضبط حجم مربع النص ===== */
 function autoResizeInput() {
   inputEl.style.height = "auto";
   inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + "px";
@@ -818,7 +684,6 @@ function autoResizeInput() {
 
 /* ===== الأحداث ===== */
 sendBtn.onclick = sendMessage;
-
 inputEl.addEventListener("input", autoResizeInput);
 inputEl.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) {
@@ -832,11 +697,8 @@ micBtn.onclick = () => {
     voiceStatus.textContent = "المتصفح لا يدعم التعرف على الصوت";
     return;
   }
-  if (state.listening) {
-    state.recognition.stop();
-  } else {
-    state.recognition.start();
-  }
+  if (state.listening) state.recognition.stop();
+  else state.recognition.start();
 };
 
 newChatBtn.onclick = () => {
@@ -849,37 +711,28 @@ newChatBtn.onclick = () => {
   inputEl.focus();
 };
 
-/* ===== نافذة الإعدادات ===== */
+/* ===== الإعدادات ===== */
 function openModal() {
-  backendUrlInput.value = state.settings.backendUrl;
-  accessKeyInput.value = state.settings.accessKey;
+  apiKeyInput.value = state.settings.apiKey;
+  modelInput.value = state.settings.model;
   memoryFactsInput.value = state.memory.facts.join("\n");
   memorySummaryBox.textContent = state.memory.summary || "لا يوجد ملخص بعد.";
   modalBackdrop.classList.add("open");
 }
-
-function closeModal() {
-  modalBackdrop.classList.remove("open");
-}
+function closeModal() { modalBackdrop.classList.remove("open"); }
 
 menuBtn.onclick = openModal;
 document.getElementById("closeModalBtn").onclick = closeModal;
 
 document.getElementById("saveSettingsBtn").onclick = () => {
-  state.settings.backendUrl = backendUrlInput.value.trim() || DEFAULT_SETTINGS.backendUrl;
-  state.settings.accessKey = accessKeyInput.value.trim() || DEFAULT_SETTINGS.accessKey;
+  state.settings.apiKey = apiKeyInput.value.trim() || DEFAULT_API_KEY;
+  state.settings.model = modelInput.value.trim() || DEFAULT_MODEL;
 
-  // حفظ الذاكرة الدائمة يدوياً
-  const facts = memoryFactsInput.value
-    .split("\n")
-    .map(s => s.trim())
-    .filter(Boolean);
+  const facts = memoryFactsInput.value.split("\n").map(s => s.trim()).filter(Boolean);
   state.memory.facts = facts;
+
   saveMemory();
   saveSettings();
-
-  screenReaderToggle.checked = state.settings.autoRead;
-  searchToggle.checked = state.settings.useSearch;
   closeModal();
 };
 
@@ -907,7 +760,7 @@ modalBackdrop.addEventListener("click", (e) => {
   if (e.target === modalBackdrop) closeModal();
 });
 
-/* ===== التهيئة عند التشغيل ===== */
+/* ===== التهيئة ===== */
 function init() {
   loadAll();
   initSpeechRecognition();
@@ -917,16 +770,13 @@ function init() {
 
   if ("speechSynthesis" in window) {
     window.speechSynthesis.onvoiceschanged = () => {
-      const v = pickArabicVoice();
-      if (v) voiceStatus.textContent = "صوت عربي متاح ✓";
+      if (pickArabicVoice()) voiceStatus.textContent = "صوت عربي متاح ✓";
     };
-    const v = pickArabicVoice();
-    if (v) voiceStatus.textContent = "صوت عربي متاح ✓";
+    if (pickArabicVoice()) voiceStatus.textContent = "صوت عربي متاح ✓";
   } else {
     voiceStatus.textContent = "الصوت غير مدعوم في هذا المتصفح";
   }
 
-  // استعادة المحادثة المحفوظة
   if (state.history.length > 0) {
     state.history.forEach(m => addMessage(m.role === "user" ? "user" : "ai", m.text));
   } else {
@@ -938,7 +788,6 @@ function init() {
 
   inputEl.focus();
 }
-
 init();
 </script>
 </body>
